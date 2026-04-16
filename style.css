@@ -1,0 +1,492 @@
+/* ============================================================
+   CSS RESET + CUSTOM PROPERTIES
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+  /* Colours */
+  --colour-primary: #1a4fd6;
+  --colour-primary-dark: #1340b0;
+  --colour-accent: #f5a623;
+  --colour-text: #1a1a2e;
+  --colour-text-light: #6b7280;
+  --colour-bg: #ffffff;
+  --colour-bg-alt: #f8f9fa;
+  --colour-border: #e5e7eb;
+
+  /* Typography */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.5rem;       /* 24px */
+  --font-size-2xl: 2rem;        /* 32px */
+  --font-size-3xl: 3rem;        /* 48px */
+
+  /* Spacing */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 1rem;      /* 16px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2rem;      /* 32px */
+  --space-xl: 4rem;      /* 64px */
+  --space-2xl: 6rem;     /* 96px */
+
+  /* Layout */
+  --max-width: 1100px;
+  --border-radius: 8px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    color: var(--colour-text);
+    background-color: var(--colour-bg);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--colour-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ============================================================
+   LAYOUT UTILITY
+   ============================================================ */
+
+.container {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: var(--space-sm);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--colour-primary);
+    color: #fff;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--colour-primary-dark);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   HEADER + NAV
+   ============================================================ */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--colour-bg);
+    border-bottom: 1px solid var(--colour-border);
+    box-shadow: var(--shadow);
+}
+
+nav {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--colour-primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.nav-links a {
+    color: var(--colour-text);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--colour-primary);
+    text-decoration: none;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+#hero {
+    background: linear-gradient(135deg, #1a4fd6 0%, #1340b0 100%);
+    color: #ffffff;
+    padding: var(--space-2xl) var(--space-md);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin-inline: auto;
+}
+
+#hero h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: var(--space-sm);
+}
+
+.hero-subtitle {
+    font-size: var(--font-size-lg);
+    opacity: 0.9;
+    max-width: 580px;
+    margin-inline: auto;
+    margin-bottom: var(--space-lg);
+}
+
+#hero .btn-primary {
+    background-color: var(--colour-accent);
+    font-size: var(--font-size-lg);
+    padding: var(--space-sm) var(--space-lg);
+}
+
+#hero .btn-primary:hover {
+    background-color: #e09520;
+}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+
+#services {
+    padding: var(--space-2xl) var(--space-sm);
+    background-color: var(--colour-bg-alt);
+}
+
+#services h2 {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-xl);
+}
+
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    max-width: var(--max-width);
+    margin-inline: auto;
+}
+
+.services-card {
+    flex: 1 1 280px;
+    background-color: var(--colour-bg);
+    border: 1px solid var(--colour-border);
+    border-radius: var(--border-radius);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.services-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+}
+
+.services-card h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-xs);
+    color: var(--colour-primary);
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+
+#about {
+    padding: var(--space-2xl) var(--space-md);
+}
+
+.about-content {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-sm);
+}
+
+.about-text p {
+    color: var(--colour-text-light);
+    margin-bottom: var(--space-sm);
+    max-width: 55ch;
+}
+
+.about-image {
+    flex: 0 0 300px;
+}
+
+.image-placeholder {
+    width: 300px;
+    height: 300px;
+    background-color: var(--colour-bg-alt);
+    border: 2px dashed var(--colour-border);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+}
+
+/* ============================================================
+   TEAM
+   ============================================================ */
+
+#team {
+    padding: var(--space-2xl) var(--space-sm);
+    background-color: var(--colour-bg-alt);
+}
+
+#team h2 {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-xl);
+}
+
+.team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    max-width: var(--max-width);
+    margin-inline: auto;
+    justify-content: center;
+}
+
+.team-card {
+    flex: 1 1 240px;
+    max-width: 320px;
+    background-color: var(--colour-bg);
+    border-radius: var(--border-radius);
+    padding: var(--space-lg);
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.team-avatar {
+    font-size: 3.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.team-card h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: 0.25rem;
+}
+
+.team-role {
+    color: var(--colour-primary);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.team-card p:last-child {
+    color: var(--colour-text-light);
+    font-size: var(--font-size-sm);
+}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+
+#contact {
+    padding: var(--space-2xl) var(--space-sm);
+}
+
+#contact h2 {
+    font-size: var(--font-size-2xl);
+    text-align: center;
+    margin-bottom: var(--space-xs);
+}
+
+#contact > p {
+    text-align: center;
+    color: var(--colour-text-light);
+    margin-bottom: var(--space-xl);
+}
+
+#contact form {
+    max-width: 580px;
+    margin-inline: auto;
+}
+
+.form-group {
+    margin-bottom: var(--space-md);
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+    color: var(--colour-text);
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem var(--space-sm);
+    border: 1px solid var(--colour-border);
+    border-radius: var(--border-radius);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    color: var(--colour-text);
+    background-color: var(--colour-bg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--colour-primary);
+    box-shadow: 0 0 0 3px rgba(26, 79, 214, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+#contact .btn-primary {
+    width: 100%;
+    padding: var(--space-sm);
+    font-size: var(--font-size-lg);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+footer {
+    background-color: var(--colour-text);
+    color: #ffffff;
+    padding: var(--space-lg) var(--space-sm);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+footer p {
+    font-size: var(--font-size-sm);
+    opacity: 0.8;
+}
+
+footer nav {
+    display: flex;
+    gap: var(--space-md);
+}
+
+footer a {
+    color: #ffffff;
+    opacity: 0.8;
+    font-size: var(--font-size-sm);
+    transition: opacity 0.2s ease;
+}
+
+footer a:hover {
+    opacity: 1;
+    text-decoration: none;
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile First
+   ============================================================ */
+
+@media (max-width: 768px) {
+    /*Typography*/
+    #hero h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    /* Stack hero content */
+    .hero-content {
+        padding-inline: var(--space-xs);
+    }
+
+    /* Nav: reduce gap on small screens */
+    .nav-links {
+        gap: var(--space-sm);
+    }
+
+    .nav-links a {
+        font-size: var(--font-size-sm);
+    }
+
+    /* Stack About section vertically */
+    .about-content {
+        flex-direction: column;
+    }
+
+    .about-image {
+        flex: 0 0 auto;
+    }
+
+    .image-placeholder {
+        width: 100%;
+        height: 200px;
+    }
+}
